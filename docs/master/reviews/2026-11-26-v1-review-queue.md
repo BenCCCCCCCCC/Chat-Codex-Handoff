@@ -449,3 +449,11 @@
 **Next：** 认可在现有 D/F 机会池中分别记录自愿回访、原缺口可用性、同缺口续学；应记录实际经过时长、到期/未知、恢复副本与约定回访，分母不混用。D7 如与 168h 清理窗口冲突，则原缺口续学不可观测，不以缺失记录推断流失；自愿回访如有合法独立观察仍可单列。六人方案、主要查证摩擦指标及 24–48h 未见迁移不改。未见真实回访或新的模型输出，首讲、查证返回、重开、工作台及独立检验不重复验收。无新增待执行任务。
 
 **User Decision Needed：** 无新增审批。仅记录已存在的七天策略，不变更数据政策、增加遥测或扩大权限。未修改产品代码、发起模型调用、启动第二个 Codex 或合并。
+
+## 2026-12-16 · 差量核对｜产品身份与历史资料边界
+
+自留存口径记录 [bcf3320](https://github.com/BenCCCCCCCCC/Chat-Codex-Handoff/commit/bcf3320ff05e3a12736a9164ee41ea017ede95b4) 接续，当前产品实际头 [dcd1588](https://github.com/BenCCCCCCCCC/Chat-Codex-Handoff/commit/dcd1588c3c3cc47844b183b1071046639b0413f1)，MASTER 核对头 [86a6959](https://github.com/BenCCCCCCCCC/Chat-Codex-Handoff/commit/86a6959d8ca1d0351defeff2541f8e0c16694a5e)。两分支实际 compare 均仅新增 13 行根目录 AGENTS.md（[产品差量](https://github.com/BenCCCCCCCCC/Chat-Codex-Handoff/compare/40ee949d49dc2bf181ab58db8d3b94be75a321f9...dcd1588c3c3cc47844b183b1071046639b0413f1)、[MASTER 差量](https://github.com/BenCCCCCCCCC/Chat-Codex-Handoff/compare/bcf3320ff05e3a12736a9164ee41ea017ede95b4...86a6959d8ca1d0351defeff2541f8e0c16694a5e)）；唯一开放产品 PR 仍为草稿 [#63](https://github.com/BenCCCCCCCCC/Chat-Codex-Handoff/pull/63)，head [a24474e](https://github.com/BenCCCCCCCCC/Chat-Codex-Handoff/commit/a24474e68cdbf19b87202cf71034ae7353fc8eb4)，最近合并仍为 #62。无新的产品运行时、页面或模型实现、研究结果。
+
+[AGENTS.md](https://github.com/BenCCCCCCCCC/Chat-Codex-Handoff/blob/dcd1588c3c3cc47844b183b1071046639b0413f1/AGENTS.md) 明确知而能讲是学习产品，旧 Handoff 工具/Gate/T 系列实验属于历史资料，检索和审核优先围绕学习功能；区分实际代码、已验证候选包和规划草案。认可该范围澄清，避免仓库旧名称导致误审；其对历史授权的说明不替代本轮用户明确的审核范围或新增付费、数据、生产配置、发布权限。现有 A–F、#63 冻结条件及 AI 语义放行门槛保持，未获得新证据不扩大验收。CURRENT_STATE/HANDOFF 的旧回执基线为历史事实，不把新文档头当作新可运行候选。
+
+**Must Fix：** 无新增。**Next：** 按现有学习产品路径接续 #63 及 D/F 价值验证；不重审历史交接工具、不重复 UI/CI/整包回归。**User Decision Needed：** 无新增。此次仅核对远端文档差量，无新实页可审，未运行 Windows、改产品代码、发起模型调用、另派任务或合并。
