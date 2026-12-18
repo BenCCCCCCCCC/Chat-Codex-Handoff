@@ -4,6 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0066cc"><title>知而能讲 · 学习工作台</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/scenario.css">
 </head>
 <body>
 <a class="skip" href="#main">跳到学习内容</a>
@@ -32,6 +33,7 @@
   <section id="setup">
     <section id="homeResume" class="resume-strip" hidden aria-label="继续上次学习"><div><p class="panel-label">上次学到这里</p><h2 id="resumeTitle"></h2><p id="resumeDetail"></p></div><button id="resumeLast">继续学习 →</button></section>
     <div class="welcome"><h1 id="newMaterialHeading" tabindex="-1">今天想讲清什么？</h1></div>
+    <section class="case-entry"><div><strong>先试一道示例题</strong><small id="caseNote">人机交互 · 一句判断，一条理由</small></div><button id="caseStart">开始短答 →</button></section>
     <div class="card setup-card">
       
       <div class="source-entry">
@@ -46,6 +48,7 @@
 
       </div>
       <section id="importPreview" hidden><label for="extractedText">核对提取结果并选段</label><textarea id="extractedText" rows="8" readonly></textarea><p id="selectionCount" class="counter">已选 0 字</p><p id="importStatus" role="status"></p><button id="useSelection" class="quiet">替换为选中文字</button><button id="useAll" class="quiet">替换为全部文本</button><button id="clearImport" class="quiet">清除预览</button></section>
+      <div class="material-launch"><button id="materialStart" class="quiet">用我的材料出题</button><small>选一条规则，先讲理由，再换题检验</small><button id="materialResume" class="quiet" hidden>继续材料练习 →</button></div>
       <div class="setup-bottom" id="setupActions"><p id="startHint" class="muted">讲解先存本机。</p><div class="compact-actions"><button id="directExplain">直接讲解</button><button id="learn" class="quiet">先和 AI 讨论</button></div></div>
       <div class="compact-actions draft-tools"><button id="undoImport" class="quiet" hidden>撤销材料替换</button><button id="clearSetupDraft" class="quiet">清空草稿</button></div>
       <p id="setupDraftStatus" class="muted" role="status"></p><button id="setupDraftRetry" class="quiet" hidden>重试保存草稿</button>
@@ -58,7 +61,7 @@
     </div>
   </section>
   <div id="workspace" hidden>
-    <header class="workspace-heading"><div><h1 id="topicTitle" tabindex="-1"></h1></div><nav aria-label="主题内导航"><a href="#materialPanel">材料</a><a href="#phase">讨论</a><a id="jumpReview" href="#attemptPanel" hidden>讲解反馈</a><a href="#studyIssues">疑点</a><button id="openRecord" class="quiet">理解档案</button></nav></header>
+    <header class="workspace-heading"><div><h1 id="topicTitle" tabindex="-1"></h1></div><nav aria-label="主题内导航"><a href="#materialPanel">材料</a><a href="#phase">讨论</a><a id="jumpReview" href="#attemptPanel" hidden>讲解反馈</a><a href="#studyIssues">疑点</a><button id="openRecord" class="quiet">理解档案</button><button id="caseWorkspace" class="quiet">示例题</button><button id="materialWorkspace" class="quiet">用当前材料出题</button></nav></header>
     <div class="columns">
       <aside class="card" id="materialPanel" tabindex="-1"><details open id="materialShelf"><summary>本次材料</summary><p id="topicExpiry" class="muted expiry-label"></p><p id="activeMaterials" class="muted"></p><p id="continuedIntent" class="continuation-info" hidden></p>
 <details id="materialSet"><summary id="materialSetSummary">材料集</summary><p class="muted">勾选这次使用的版本。先前的讲解保留原依据。</p><p id="materialVersionNotice" class="continuation-info" hidden></p><div id="materialChoices"></div><div class="actions"><button id="continueMaterials">用所选材料接着学</button><button id="useMaterials" class="quiet">查看所选材料下的学习</button></div>
@@ -119,7 +122,7 @@
       </div>
     </div>
   </div>
-  <section id="history" class="card" hidden><div class="sectionHead"><h2 id="historyTitle" tabindex="-1">学习记录</h2><div class="compact-actions"><button id="backupOpen" class="quiet">导入备份</button><button id="closeHistory" class="quiet">返回学习</button></div></div><div class="history-tools"><label class="sr-only" for="historySearch">查找学习记录</label><input type="search" id="historySearch" placeholder="搜索材料、对话或转写…" autocomplete="off"><label class="sr-only" for="historyFilter">记录类型</label><select id="historyFilter"><option value="all">全部记录</option><option value="draft">有草稿</option><option value="audio">有讲解</option><option value="practice">有练习</option><option value="pending">待检验</option></select><button id="historyClear" class="quiet" hidden>清除筛选</button></div><p id="historyCount" class="muted" role="status"></p><div id="historyList"></div><button id="historyMore" class="quiet" hidden>显示更多记录</button><div class="actions"><button id="newTopic">学习新主题</button><button id="deleteAll" class="danger">删除全部本地学习数据</button></div></section>
+  <section id="history" class="card" hidden><div class="sectionHead"><h2 id="historyTitle" tabindex="-1">学习记录</h2><div class="compact-actions"><button id="backupOpen" class="quiet">导入备份</button><button id="closeHistory" class="quiet">返回学习</button></div></div><button id="caseHistory" class="quiet">情境短答记录</button><button id="materialHistory" class="quiet">我的材料练习</button><div class="history-tools"><label class="sr-only" for="historySearch">查找学习记录</label><input type="search" id="historySearch" placeholder="搜索材料、对话或转写…" autocomplete="off"><label class="sr-only" for="historyFilter">记录类型</label><select id="historyFilter"><option value="all">全部记录</option><option value="draft">有草稿</option><option value="audio">有讲解</option><option value="practice">有练习</option><option value="pending">待检验</option></select><button id="historyClear" class="quiet" hidden>清除筛选</button></div><p id="historyCount" class="muted" role="status"></p><div id="historyList"></div><button id="historyMore" class="quiet" hidden>显示更多记录</button><div class="actions"><button id="newTopic">学习新主题</button><button id="deleteAll" class="danger">删除全部本地学习数据</button></div></section>
   <footer><details id="localFeedback"><summary>记录使用反馈</summary><p>仅导出所选环节、影响、说明及版本。</p><label for="feedbackStage">遇到问题的环节</label><select id="feedbackStage"><option>导入材料</option><option>讲解与转写</option><option>核对反馈</option><option>重讲与练习</option><option>恢复与备份</option><option>启动与界面</option></select><label for="feedbackImpact">对这次学习的影响</label><select id="feedbackImpact"><option>无法继续</option><option>需要绕过</option><option>改进建议</option></select><label for="feedbackNote">发生了什么？请只写可分享的现象</label><textarea id="feedbackNote" rows="2" maxlength="600" placeholder="例如：返回原文后找不到刚才的题目。"></textarea><button id="downloadFeedback" class="quiet">导出本地反馈</button></details><details><summary>数据与服务说明</summary><p>原声、转写和反馈保存在此浏览器，最多 7 天，重新打开时清理过期内容。恢复副本从恢复日起保留 7 天；原始学习日期不变。导出副本不随应用删除。模型服务用于学习、转写和诊断，需配置 API；服务商文本请求可能留存滥用监控日志，本应用不承诺澳洲境内处理。练习可参考材料，反馈仅针对当前回答；声音检查不是流利度评分。</p><p id="budget"></p></details></footer>
 </main>
 <div class="dock" id="dock" hidden><div><strong>下一步</strong></div><div class="compact-actions"><button id="startPractice" class="quiet">情境练习</button><button id="explain">我来讲讲 <span aria-hidden="true">↗</span></button></div></div>
@@ -147,5 +150,7 @@
 <dialog id="reviewConfirmDialog" aria-labelledby="reviewPreviewTitle"><h2 id="reviewPreviewTitle"></h2><h3>原题与原情境</h3><p id="reviewPreviewOriginal" class="prewrap"></p><h3>接下来作答的题目</h3><p id="reviewPreviewQuestion" class="prewrap"></p><h3>你的复核说明与材料依据</h3><p id="reviewPreviewNote" class="prewrap"></p><blockquote id="reviewPreviewBasis"></blockquote><p>原题、原回答及先前反馈均保留。旧判断不作为答错记录，也不带入新回答的 AI 判断。此操作只保存在本机，不会请求 AI。</p><div class="actions"><button id="reviewCancel" class="quiet" autofocus>返回修改</button><button id="reviewConfirm">确认</button></div></dialog>
 <script type="module" src="/app.mjs"></script><script type="module" src="/workspace-ui.mjs"></script>
 <script type="module" src="/navigation.mjs"></script>
+<dialog id="materialPicker" aria-label="我的材料练习"></dialog>
+<dialog id="scenario" aria-label="情境短答"></dialog><script type="module" src="/scenario-ui.mjs"></script>
 </body>
 </html>

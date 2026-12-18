@@ -94,6 +94,11 @@ function requestedStudyEntry(url){
   const entry=url.searchParams.get('entry');
   return entry==='home'||entry==='new'?entry:null;
 }
+$('materialWorkspace').onclick=()=>{
+  if(topic?.source?.text&&!record&&!processing&&!capturePending){
+    window.dispatchEvent(new CustomEvent('study-material-practice',{detail:topic.source.text}));
+  }
+};
 function renderTopic(){
   // Only an explicit choice to open a topic consumes the one-page entry intent.
   const url=new URL(window.location.href);
@@ -881,7 +886,7 @@ $('newTopic').onclick=()=>act(newTopic);$('revise').onclick=()=>act(async()=>{
   }
   updateCounts();
 });
-$('deleteAll').onclick=()=>act(async()=>{if(record)throw new Error('RECORDING_ACTIVE');await discardDrafts();abortPending();for(const t of await db.all())deleted.add(t.id);await db.clear();setupDraft.clear();clearImport();updateCounts();if(topic)deleted.add(topic.id);topic=null;current=null;memoryOnly=false;reveal('storageRecovery',false);$('player').pause();if(blobURL)URL.revokeObjectURL(blobURL);reveal('workspace',false);reveal('dock',false);reveal('history',false);reveal('setup');reveal('attemptPanel',false);renderHome([]);notice('全部本地学习对象已删除。费用账本不含正文，独立保留以防重置预算。导出副本不受此操作控制。');});
+$('deleteAll').onclick=()=>act(async()=>{if(record)throw new Error('RECORDING_ACTIVE');await discardDrafts();abortPending();for(const t of await db.all())deleted.add(t.id);await db.clear();window.dispatchEvent(new Event('study-clear-scenarios'));setupDraft.clear();clearImport();updateCounts();if(topic)deleted.add(topic.id);topic=null;current=null;memoryOnly=false;reveal('storageRecovery',false);$('player').pause();if(blobURL)URL.revokeObjectURL(blobURL);reveal('workspace',false);reveal('dock',false);reveal('history',false);reveal('setup');reveal('attemptPanel',false);renderHome([]);notice('全部本地学习对象已删除。费用账本不含正文，独立保留以防重置预算。导出副本不受此操作控制。');});
 // Presentation-only confirmation: cancellation never reaches the original destructive handler.
 function confirmDelete(scope,action,trigger,fallback=null){
   if(record||capturePending||processing){notice(friendly('REQUEST_IN_PROGRESS'));return;}
@@ -893,7 +898,7 @@ function confirmDelete(scope,action,trigger,fallback=null){
   dialog.onclose=()=>{dialog.onclose=null;restore();};
   dialog.showModal();$('deleteCancel').focus();
 }
-for(const [id,scope] of [['deleteAttempt','只删除当前这次讲解的原声、转写、更正和反馈；保留主题及其他讲解。'],['deleteAll','删除此浏览器内全部主题、讲解、原声、转写和反馈。']]){
+for(const [id,scope] of [['deleteAttempt','只删除当前这次讲解的原声、转写、更正和反馈；保留主题及其他讲解。'],['deleteAll','删除此浏览器内全部情境短答、主题、讲解、原声、转写和反馈。']]){
   const original=$(id).onclick;$(id).onclick=()=>confirmDelete(scope,original,$(id));
 }
 const narrow=matchMedia('(max-width:760px)');$('sourceDetails').open=!narrow.matches;

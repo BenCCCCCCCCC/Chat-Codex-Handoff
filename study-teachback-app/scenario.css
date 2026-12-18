@@ -1,0 +1,30 @@
+.case-entry,:is(#scenario,#materialPicker) header,:is(#scenario,#materialPicker) nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.case-entry{background:#e8f2ff;border:1px solid #d3e5fb;padding:16px 24px;margin-bottom:16px;border-radius:18px}
+.case-entry small,:is(#scenario,#materialPicker) small{display:block;color:#506076;line-height:1.65}
+.case-entry button,:is(#scenario,#materialPicker) button{border-radius:24px}
+:is(#scenario,#materialPicker){width:min(660px,calc(100% - 24px));border:0;border-radius:22px;padding:clamp(18px,4vw,36px);overflow-wrap:anywhere}
+:is(#scenario,#materialPicker)::backdrop{background:#12254470;backdrop-filter:blur(4px)}
+:is(#scenario,#materialPicker) header{font-size:.88rem;font-weight:650;color:#0059ac;border-bottom:1px solid var(--line);padding-bottom:10px}
+:is(#scenario,#materialPicker) h2{font-size:1.32rem;line-height:1.58;letter-spacing:0;margin:20px 0 14px}
+:is(#scenario,#materialPicker) nav{justify-content:flex-start;margin:16px 0}
+:is(#scenario,#materialPicker) blockquote,:is(#scenario,#materialPicker) article{margin:12px 0;padding:14px 18px;background:#f4f6fa;border-radius:12px;white-space:pre-wrap}
+:is(#scenario,#materialPicker) article{background:#ebf5ff;color:#124979}
+:is(#scenario,#materialPicker) textarea{margin:8px 0;min-height:105px;font:inherit}
+:is(#scenario,#materialPicker) details{border-top:1px solid var(--line);margin:12px 0 0;font-size:.9rem}
+:is(#scenario,#materialPicker) input[type=checkbox]{width:auto;min-height:0;margin-right:6px}
+:is(#scenario,#materialPicker) [role=alert]{color:var(--danger)}
+@media(max-width:540px){.case-entry{padding:14px}.case-entry button{width:100%}:is(#scenario,#materialPicker) nav{gap:6px}:is(#scenario,#materialPicker) button{font-size:.86rem;padding:9px 13px}}
+body[data-recording=true] #caseWorkspace{display:none}
+
+.material-launch{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.material-launch small{color:#506076}
+#materialPicker section{border-top:1px solid var(--line);margin:14px 0;padding-top:12px}
+#materialPicker strong{display:block;overflow-wrap:anywhere}
+#materialPicker button{margin:4px 6px 4px 0}
+#materialPicker label{display:block}
+#materialPicker textarea{width:100%;box-sizing:border-box;resize:vertical}
+#materialPicker [role=status]:empty{display:none}
+#materialPicker small{margin-top:8px}
+#materialPicker [hidden],.material-launch [hidden],body[data-recording=true] #materialWorkspace{display:none!important}
+#scenario,#materialPicker{max-height:88dvh;box-sizing:border-box;color:var(--ink,#172b42)}
+@media(max-width:540px){#materialPicker button{max-width:100%;white-space:normal}#materialPicker section button{width:100%}}
