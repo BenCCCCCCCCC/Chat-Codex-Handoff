@@ -1,3 +1,5 @@
+import {handleMaterial} from './material-model.mjs';
+import {modelInput,checked,schema,instructions} from './scenario-model.mjs';
 import http from 'node:http';
 import { extractSource,extractionCapabilities } from './ingestion.mjs';
 import { readFile } from 'node:fs/promises';
@@ -11,7 +13,7 @@ import {practiceConditions,conditionalPracticeSchema,CONDITIONAL_PRACTICE,valida
 
 const files={'/bounded-understanding.mjs':'bounded-understanding.mjs','/understanding-task.mjs':'understanding-task.mjs','/transcription-terms.mjs':'transcription-terms.mjs','/transcript-playback.mjs':'transcript-playback.mjs','/audio-input.mjs':'audio-input.mjs','/voice-review.mjs':'voice-review.mjs','/search-focus.mjs':'search-focus.mjs','/chat-ui.mjs':'chat-ui.mjs','/draft-save.mjs':'draft-save.mjs','/record-search.mjs':'record-search.mjs','/':'index.html','/app.mjs':'app.mjs','/core.mjs':'core.mjs','/storage.mjs':'storage.mjs','/style.css':'style.css','/workspace-ui.mjs':'workspace-ui.mjs','/practice.mjs':'practice.mjs','/practice-ui.mjs':'practice-ui.mjs','/backup.mjs':'backup.mjs','/backup-ui.mjs':'backup-ui.mjs','/demo':'demo.html','/demo.mjs':'demo.mjs','/diagnostic-localization.mjs':'diagnostic-localization.mjs'};
 export function createServer({semanticCall=semantic,asrCall=transcribe,book=ledger,extractCall=extractSource,capabilityCall=extractionCapabilities,keyConfigured=()=>!!process.env.OPENAI_API_KEY}={}) {
-  for(const file of ['closed-check.mjs','learning-record.mjs','navigation.mjs'])files['/'+file]=file;
+  for(const file of ['material-scenarios.mjs','material-model.mjs','material-ui.mjs','scenario-bank.mjs','scenario-state.mjs','scenario-ui.mjs','scenario-model.mjs','scenario.css','closed-check.mjs','learning-record.mjs','navigation.mjs'])files['/'+file]=file;
   files['/setup-draft.mjs']='setup-draft.mjs';
   files['/source-provenance.mjs']='source-provenance.mjs';
   files['/feedback-reference.mjs']='feedback-reference.mjs';
@@ -43,7 +45,7 @@ export function createServer({semanticCall=semantic,asrCall=transcribe,book=ledg
       return json(200,{app:'zhi-er-neng-jiang',apiVersion:1,ai:keyConfigured(),imports});
     }
     if(req.method!=='POST'||req.headers.origin!==origin||req.headers['x-study-request']!=='1')return json(403,{error:'ORIGIN_REJECTED'});
-    if(!['/api/teach','/api/diagnose','/api/asr','/api/register','/api/extract'].includes(path))return json(404,{error:'NOT_FOUND'});
+    if(!['/api/material-practice','/api/scenario','/api/teach','/api/diagnose','/api/asr','/api/register','/api/extract'].includes(path))return json(404,{error:'NOT_FOUND'});
     const local=path==='/api/extract';
     if(!local&&!keyConfigured())return json(422,{error:'CREDENTIAL_MISSING'});
     if(local?extracting:busy)return json(409,{error:'REQUEST_IN_PROGRESS'});
@@ -68,6 +70,13 @@ export function createServer({semanticCall=semantic,asrCall=transcribe,book=ledg
       requireValue(req.headers['content-type']==='application/json','CONTENT_TYPE');
       const b=JSON.parse(bytes.toString('utf8'));
       if(path==='/api/register'){book.register(b.attemptId);return json(200,{registered:true});}
+      if(path==='/api/material-practice')return json(200,{value:await handleMaterial(b,semanticCall,controller.signal)});
+      if(path==='/api/scenario'){
+        const input=modelInput(b);
+        const result=await semanticCall(instructions,input,schema,{signal:controller.signal});
+        checked(result.value,input);
+        return json(200,{value:result.value});
+      }
       const source=sourceValue(b.source);
       if(path==='/api/teach'){
         requireValue(['learn','repair','apply','apply_answer'].includes(b.mode),'INVALID_MODE');
